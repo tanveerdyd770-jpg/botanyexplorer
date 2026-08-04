@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botany Explorer — Learn · Explore · Grow</title>
+<style>
+  :root{
+    --green-900:#1f3d24;
+    --green-800:#284d2c;
+    --green-700:#2f5d33;
+    --green-600:#3a7040;
+    --green-500:#4a8a4f;
+    --cream:#f6f5ef;
+    --cream-2:#eef1e6;
+    --paper:#ffffff;
+    --ink:#232823;
+    --ink-soft:#5b6459;
+    --line:#e2e6da;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;margin:0;padding:0;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  header.nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:50;}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green-500),var(--green-800));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;}
+  .brand-text .name{font-family:Georgia,serif;font-weight:700;font-size:19px;color:var(--green-800);line-height:1.1;}
+  .brand-text .tag{font-size:11px;color:var(--ink-soft);letter-spacing:.03em;}
+  nav.menu{display:flex;gap:28px;font-size:14.5px;color:#333;}
+  nav.menu a{position:relative;padding:6px 0;}
+  nav.menu a.active{color:var(--green-700);font-weight:600;}
+  nav.menu a.active::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:2px;background:var(--green-700);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .icon-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cream-2);cursor:pointer;border:none;}
+  .btn-login{display:flex;align-items:center;gap:6px;background:var(--cream-2);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--green-800);cursor:pointer;border:none;}
+  .btn-signup{background:var(--green-800);color:#fff;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;cursor:pointer;border:none;}
+  .btn-signup:hover{background:var(--green-700);}
+
+  /* HERO */
+  .hero{background:linear-gradient(120deg,#eef4e6 0%,#f6f5ea 55%,#ece7d8 100%);position:relative;overflow:hidden;}
+  .hero-inner{max-width:1180px;margin:0 auto;padding:70px 24px 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;}
+  .hero h1{font-size:42px;line-height:1.2;color:var(--green-900);font-weight:700;}
+  .hero h1 .leaf{color:var(--green-500);font-style:normal;}
+  .hero p.lead{margin:18px 0 26px;color:var(--ink-soft);font-size:16.5px;max-width:480px;line-height:1.6;}
+  .search-bar{display:flex;align-items:center;background:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(40,60,30,.08);padding:6px 6px 6px 22px;max-width:520px;}
+  .search-bar input{border:none;outline:none;flex:1;font-size:15px;padding:10px 0;color:var(--ink);background:transparent;}
+  .search-bar input::placeholder{color:#9aa190;}
+  .search-btn{width:42px;height:42px;border-radius:50%;background:var(--green-700);border:none;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .chip{border:1px solid #c9d6bd;background:rgba(255,255,255,.5);color:var(--green-800);font-size:13px;padding:7px 16px;border-radius:999px;}
+
+  .hero-art{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/11.5;background:
+    radial-gradient(circle at 75% 30%, rgba(255,255,255,.35), transparent 45%),
+    linear-gradient(135deg,#e7efe0,#cfe0c5 40%, #b9d1ab 100%);
+  }
+  .hero-art svg{width:100%;height:100%;}
+
+  /* SECTION HEADS */
+  .section{padding:56px 24px;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;}
+  .section-head h2{font-size:26px;color:var(--green-900);}
+  .view-all{font-size:14px;color:var(--green-700);font-weight:600;}
+
+  /* CATEGORY GRID */
+  .cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;}
+  .cat-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:left;background:#fff;transition:box-shadow .2s, transform .2s;}
+  .cat-card:hover{box-shadow:0 10px 24px rgba(30,50,20,.08);transform:translateY(-2px);}
+  .cat-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:16px;}
+  .cat-card h3{font-size:16px;color:var(--ink);margin-bottom:8px;}
+  .cat-card p{font-size:13px;color:var(--ink-soft);line-height:1.5;margin:0 0 14px;min-height:38px;}
+  .cat-count{font-size:12.5px;font-weight:700;color:var(--green-700);}
+
+  /* FEATURE STRIP */
+  .feature-strip{background:var(--cream-2);padding:36px 24px;}
+  .feature-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;}
+  .feature{display:flex;gap:14px;align-items:flex-start;}
+  .feature-ico{width:44px;height:44px;border-radius:50%;background:var(--green-800);color:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;}
+  .feature h4{font-size:15px;margin:0 0 4px;color:var(--ink);}
+  .feature p{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.5;}
+
+  /* TOPICS */
+  .topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .topic-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;}
+  .topic-img{aspect-ratio:1/1;position:relative;}
+  .topic-body{padding:14px 16px 18px;}
+  .topic-body h3{font-size:15px;margin-bottom:6px;}
+  .topic-body p{font-size:12px;color:var(--ink-soft);line-height:1.45;margin:0 0 12px;min-height:34px;}
+  .topic-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;}
+  .topic-meta .lessons{color:#7a8271;}
+  .level{font-weight:700;padding:3px 0;}
+  .level.beginner{color:var(--green-700);}
+  .level.intermediate{color:#b8860b;}
+  .level.advanced{color:#a13c3c;}
+
+  /* CTA BANNER */
+  .cta-banner{background:linear-gradient(120deg,var(--green-900),var(--green-700));border-radius:18px;margin:10px 24px 0;max-width:1180px;margin-left:auto;margin-right:auto;padding:38px 40px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;position:relative;overflow:hidden;}
+  .cta-left{display:flex;align-items:center;gap:20px;}
+  .cta-ico{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+  .cta-banner h3{font-size:22px;margin-bottom:6px;}
+  .cta-banner p{margin:0;color:#dfe8d8;font-size:14px;}
+  .cta-btn{background:#fff;color:var(--green-800);font-weight:700;padding:13px 24px;border-radius:999px;font-size:14.5px;white-space:nowrap;border:none;cursor:pointer;}
+
+  /* FOOTER STATS */
+  .stats{background:var(--cream-2);padding:34px 24px 40px;margin-top:56px;}
+  .stats-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .stat{display:flex;align-items:center;gap:12px;}
+  .stat-ico{width:40px;height:40px;border-radius:10px;background:#dfe9d3;display:flex;align-items:center;justify-content:center;font-size:18px;}
+  .stat b{display:block;font-size:19px;color:var(--green-900);}
+  .stat span{font-size:12.5px;color:var(--ink-soft);}
+
+  @media (max-width: 980px){
+    nav.menu{display:none;}
+    .hero-inner{grid-template-columns:1fr;}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .feature-grid{grid-template-columns:repeat(2,1fr);}
+    .topic-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .cta-banner{flex-direction:column;align-items:flex-start;}
+  }
+  @media (max-width:560px){
+    .cat-grid{grid-template-columns:repeat(2,1fr);}
+    .hero h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">🌿</div>
+      <div class="brand-text">
+        <div class="name">Botany Explorer</div>
+        <div class="tag">Learn • Explore • Grow</div>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#" class="active">Home</a>
+      <a href="#">Topics</a>
+      <a href="#">Courses</a>
+      <a href="#">Study Notes</a>
+      <a href="#">Practicals</a>
+      <a href="#">Quiz</a>
+      <a href="#">Resources</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn">🔍</button>
+      <button class="btn-login">👤 Login</button>
+      <button class="btn-signup">Sign Up</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Explore the World <span class="leaf">🍃</span>of<br>Plants, Science &amp; Life</h1>
+      <p class="lead">A complete learning platform for Botany students. Study, practice, and grow your knowledge.</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Search topics, notes, experiments...">
+        <button class="search-btn">🔍</button>
+      </div>
+      <div class="chips">
+        <span class="chip">Plant Anatomy</span>
+        <span class="chip">Taxonomy</span>
+        <span class="chip">Physiology</span>
+        <span class="chip">Ecology</span>
+        <span class="chip">Genetics</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stem" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#4a7a3f"/>
+            <stop offset="100%" stop-color="#7fae5f"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#stem)" opacity="0.06"/>
+        <!-- microscope body -->
+        <g transform="translate(230,60)">
+          <rect x="30" y="150" width="90" height="10" rx="3" fill="#3a3f3a"/>
+          <rect x="65" y="60" width="14" height="95" fill="#4b514b"/>
+          <circle cx="72" cy="55" r="10" fill="#2b2f2b"/>
+          <rect x="40" y="45" width="60" height="14" rx="6" fill="#5a615a" transform="rotate(-18 72 55)"/>
+          <rect x="55" y="20" width="10" height="35" fill="#2b2f2b" transform="rotate(-18 60 40)"/>
+          <circle cx="72" cy="110" r="16" fill="#3a3f3a"/>
+          <circle cx="72" cy="110" r="8" fill="#6a716a"/>
+          <rect x="20" y="150" width="105" height="14" rx="4" fill="#2b2f2b"/>
+        </g>
+        <!-- test tubes -->
+        <g transform="translate(120,150)">
+          <rect x="0" y="0" width="16" height="70" rx="8" fill="#cfe4ea" opacity="0.55"/>
+          <rect x="0" y="30" width="16" height="40" rx="8" fill="#7fae5f" opacity="0.7"/>
+          <rect x="24" y="10" width="16" height="60" rx="8" fill="#cfe4ea" opacity="0.55"/>
+          <rect x="24" y="35" width="16" height="35" rx="8" fill="#4a7a3f" opacity="0.7"/>
+          <rect x="48" y="0" width="16" height="70" rx="8" fill="#cfe4ea" opacity="0.55"/>
+          <rect x="48" y="28" width="16" height="42" rx="8" fill="#8fbf6a" opacity="0.7"/>
+        </g>
+        <!-- leaf sprig -->
+        <g transform="translate(180,10)">
+          <path d="M10 190 C 5 140, 15 90, 30 30" stroke="#3f6b34" stroke-width="4" fill="none"/>
+          <ellipse cx="18" cy="150" rx="16" ry="8" fill="#5f9a48" transform="rotate(-30 18 150)"/>
+          <ellipse cx="26" cy="110" rx="18" ry="9" fill="#4a8a3f" transform="rotate(25 26 110)"/>
+          <ellipse cx="20" cy="70" rx="16" ry="8" fill="#5f9a48" transform="rotate(-25 20 70)"/>
+          <ellipse cx="30" cy="35" rx="20" ry="10" fill="#3f6b34" transform="rotate(15 30 35)"/>
+        </g>
+        <!-- small leaves scattered -->
+        <ellipse cx="40" cy="260" rx="22" ry="10" fill="#6fae52" opacity="0.5" transform="rotate(-20 40 260)"/>
+        <ellipse cx="70" cy="280" rx="18" ry="8" fill="#4a8a3f" opacity="0.5" transform="rotate(10 70 280)"/>
+        <ellipse cx="350" cy="40" rx="20" ry="9" fill="#5f9a48" opacity="0.4" transform="rotate(30 350 40)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Browse by Category</h2>
+      <a href="#" class="view-all">View all categories →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#e2efd9;">🌱</div>
+        <h3>Plant Diversity</h3>
+        <p>Explore plant taxonomy, classification and diversity.</p>
+        <div class="cat-count">32 Lessons</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#eef2df;">🌼</div>
+        <h3>Plant Anatomy</h3>
+        <p>Learn about internal structure of plants.</p>
+        <div class="cat-count">28 Lessons</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#fbf1da;">🌿</div>
+        <h3>Plant Physiology</h3>
+        <p>Understand how plants function and survive.</p>
+        <div class="cat-count">35 Lessons</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#dcecf5;">🌍</div>
+        <h3>Ecology &amp; Environment</h3>
+        <p>Study plant interactions and ecosystems.</p>
+        <div class="cat-count">26 Lessons</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#e8e2f5;">🧬</div>
+        <h3>Genetics &amp; Biotechnology</h3>
+        <p>Discover the genetic basis and modern biotech.</p>
+        <div class="cat-count">36 Lessons</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#e2f0e0;">🧪</div>
+        <h3>Practical &amp; Viva</h3>
+        <p>Lab manuals, practicals and viva questions.</p>
+        <div class="cat-count">40+ Practicals</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feature-strip">
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-ico">📖</div>
+      <div><h4>Study Materials</h4><p>Well-organized notes, PDFs, and textbooks for every topic.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-ico">🧫</div>
+      <div><h4>Practical Guides</h4><p>Step-by-step practicals with images and explanations.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-ico">📝</div>
+      <div><h4>Quizzes &amp; Tests</h4><p>Test your knowledge and track your progress.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-ico">🪴</div>
+      <div><h4>Plant Gallery</h4><p>Explore a rich collection of plants with details.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Popular Topics 🌿</h2>
+      <a href="#" class="view-all">View all topics →</a>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <div class="topic-img" style="background:linear-gradient(135deg,#1c3a1e,#3f6b34);"></div>
+        <div class="topic-body">
+          <h3>Photosynthesis</h3>
+          <p>Learn the light and dark reactions, factors and significance.</p>
+          <div class="topic-meta"><span class="lessons">12 Lessons</span><span class="level beginner">📶 Beginner</span></div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-img" style="background:linear-gradient(135deg,#2b3d1a,#6a3f7a);"></div>
+        <div class="topic-body">
+          <h3>Plant Reproduction</h3>
+          <p>Types of reproduction in plants with diagrams.</p>
+          <div class="topic-meta"><span class="lessons">15 Lessons</span><span class="level beginner">📶 Beginner</span></div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-img" style="background:linear-gradient(135deg,#d9e6d2,#a9c79b);"></div>
+        <div class="topic-body">
+          <h3>Cell Biology</h3>
+          <p>Structure and functions of plant cell and organelles.</p>
+          <div class="topic-meta"><span class="lessons">10 Lessons</span><span class="level beginner">📶 Beginner</span></div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-img" style="background:linear-gradient(135deg,#bcd9ea,#5f8f4a,#3a5f2a);"></div>
+        <div class="topic-body">
+          <h3>Plant Ecology</h3>
+          <p>Ecosystem, population, community and biomes.</p>
+          <div class="topic-meta"><span class="lessons">14 Lessons</span><span class="level intermediate">📶 Intermediate</span></div>
+        </div>
+      </div>
+      <div class="topic-card">
+        <div class="topic-img" style="background:linear-gradient(135deg,#0f2a3a,#1c4d5c,#2f7a86);"></div>
+        <div class="topic-body">
+          <h3>Molecular Biology</h3>
+          <p>DNA, RNA, protein synthesis and more.</p>
+          <div class="topic-meta"><span class="lessons">16 Lessons</span><span class="level advanced">📶 Advanced</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <div class="cta-left">
+    <div class="cta-ico">🎓</div>
+    <div>
+      <h3>Learn Botany Anytime, Anywhere</h3>
+      <p>Join thousands of students and grow your knowledge.</p>
+    </div>
+  </div>
+  <button class="cta-btn">Get Started Free →</button>
+</div>
+
+<footer class="stats">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-ico">📗</div><div><b>1500+</b><span>Study Notes</span></div></div>
+    <div class="stat"><div class="stat-ico">🧪</div><div><b>200+</b><span>Practical Guides</span></div></div>
+    <div class="stat"><div class="stat-ico">📋</div><div><b>500+</b><span>Quizzes</span></div></div>
+    <div class="stat"><div class="stat-ico">👥</div><div><b>1000+</b><span>Students Learning</span></div></div>
+    <div class="stat"><div class="stat-ico">🍃</div><div><b>50+</b><span>Plant Gallery</span></div></div>
+  </div>
+</footer>
+
+</body>
+</html>
